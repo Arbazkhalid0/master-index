@@ -3,123 +3,307 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080e18">
+  <meta name="theme-color" content="#f7f5f0">
   <meta name="description" content="Master Index — The complete trading knowledge library.">
   <title>Master Index — Trading Knowledge Library</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <div class="bg-decoration" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#" data-view="home" aria-label="Master Index Home">
-        <span class="brand-mark">MI</span>
-        <span><strong>MASTER INDEX</strong><small data-i18n="tagline">The Trading Knowledge Library</small></span>
+        <span class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17l6-6 4 4 8-8"/>
+            <path d="M17 7h4v4"/>
+          </svg>
+        </span>
+        <span>
+          <strong>MASTER INDEX</strong>
+          <small data-i18n="tagline">The Trading Knowledge Library</small>
+        </span>
       </a>
       <div class="header-actions">
-        <button class="icon-button" id="languageToggle" aria-label="Change language">اردو</button>
-        <button class="icon-button profile-shortcut" data-view="profile" aria-label="Profile">◎</button>
+        <button class="icon-button lang-btn" id="languageToggle" aria-label="Change language">اردو</button>
+        <button class="icon-button profile-shortcut" data-view="profile" aria-label="Profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 20c1.5-4 12.5-4 14 0"/>
+          </svg>
+        </button>
       </div>
     </header>
 
     <main id="mainContent">
+      <!-- HOME VIEW -->
       <section class="view active" id="homeView">
         <div class="hero">
           <div class="hero-copy">
             <span class="eyebrow" data-i18n="heroEyebrow">LEARN • UNDERSTAND • GROW</span>
             <h1 data-i18n="heroTitle">Your trading knowledge, <em>all in one place.</em></h1>
             <p data-i18n="heroText">Explore markets, understand charts and build your knowledge step by step.</p>
-            <button class="primary-button" data-view="learn"><span data-i18n="exploreLibrary">Explore the library</span><span>↗</span></button>
-          </div>
-          <div class="hero-art" aria-label="Decorative candlestick illustration">
-            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-            <div class="candles">
-              <i class="wick wick-a"></i><i class="candle candle-a"></i>
-              <i class="wick wick-b"></i><i class="candle candle-b"></i>
-              <i class="wick wick-c"></i><i class="candle candle-c"></i>
-              <i class="wick wick-d"></i><i class="candle candle-d"></i>
+            <div class="hero-cta-group">
+              <button class="primary-button" data-view="learn">
+                <span data-i18n="exploreLibrary">Explore the library</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </button>
             </div>
-            <span class="art-spark spark-a">✦</span><span class="art-spark spark-b">✧</span>
+          </div>
+
+          <div class="hero-art" aria-label="Interactive market growth illustration">
+            <svg class="hero-svg" viewBox="0 0 360 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Soft Organic Backdrop Circle -->
+              <circle cx="180" cy="150" r="118" fill="url(#naturalGlow)" opacity="0.75"/>
+              <circle cx="180" cy="150" r="95" stroke="#2d5a4c" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="6 6" class="spin-slow"/>
+              <circle cx="180" cy="150" r="128" stroke="#c87d4b" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 8" class="spin-reverse"/>
+
+              <!-- Horizontal Reference Grid -->
+              <line x1="55" y1="90" x2="305" y2="90" stroke="#2d5a4c" stroke-opacity="0.1" stroke-width="1"/>
+              <line x1="55" y1="150" x2="305" y2="150" stroke="#2d5a4c" stroke-opacity="0.1" stroke-width="1"/>
+              <line x1="55" y1="210" x2="305" y2="210" stroke="#2d5a4c" stroke-opacity="0.1" stroke-width="1"/>
+
+              <!-- Animated Natural Candlesticks -->
+              <!-- Candle 1 -->
+              <g class="svg-candle c-1">
+                <line x1="95" y1="145" x2="95" y2="225" stroke="#2d5a4c" stroke-width="2" stroke-linecap="round"/>
+                <rect x="85" y="165" width="20" height="42" rx="6" fill="#2d5a4c"/>
+              </g>
+              <!-- Candle 2 -->
+              <g class="svg-candle c-2">
+                <line x1="150" y1="115" x2="150" y2="205" stroke="#c87d4b" stroke-width="2" stroke-linecap="round"/>
+                <rect x="140" y="135" width="20" height="48" rx="6" fill="#c87d4b"/>
+              </g>
+              <!-- Candle 3 -->
+              <g class="svg-candle c-3">
+                <line x1="205" y1="95" x2="205" y2="180" stroke="#2d5a4c" stroke-width="2" stroke-linecap="round"/>
+                <rect x="195" y="110" width="20" height="50" rx="6" fill="#3b7563"/>
+              </g>
+              <!-- Candle 4 -->
+              <g class="svg-candle c-4">
+                <line x1="260" y1="60" x2="260" y2="150" stroke="#2d5a4c" stroke-width="2" stroke-linecap="round"/>
+                <rect x="250" y="75" width="20" height="56" rx="6" fill="#1f4438"/>
+              </g>
+
+              <!-- Smooth Growth Curve -->
+              <path class="trend-line" d="M75 205 C120 190, 145 145, 185 135 C220 126, 240 90, 285 68" stroke="#c87d4b" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="285" cy="68" r="5.5" fill="#c87d4b" class="pulse-dot"/>
+              <circle cx="285" cy="68" r="11" stroke="#c87d4b" stroke-width="1.5" opacity="0.4" class="pulse-ring"/>
+
+              <defs>
+                <radialGradient id="naturalGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 150) rotate(90) scale(118)">
+                  <stop stop-color="#dfe9e3"/>
+                  <stop offset="1" stop-color="#f7f5f0" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+            </svg>
           </div>
         </div>
 
         <div class="section-heading">
-          <div><span class="eyebrow" data-i18n="startHere">START HERE</span><h2 data-i18n="learningPaths">Learning paths</h2></div>
+          <div>
+            <span class="eyebrow" data-i18n="startHere">START HERE</span>
+            <h2 data-i18n="learningPaths">Learning paths</h2>
+          </div>
           <button class="text-button" data-view="learn" data-i18n="viewAll">View all ↗</button>
         </div>
+
         <div class="feature-grid">
           <button class="feature-card sage" data-category="fundamentals">
-            <span class="card-icon">⌂</span><span class="card-kicker">01</span>
-            <strong data-i18n="fundamentals">Trading fundamentals</strong><small data-i18n="fundamentalsDesc">Start with the essentials</small><span class="card-arrow">↗</span>
+            <div class="card-top">
+              <span class="card-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </span>
+              <span class="card-kicker">01</span>
+            </div>
+            <div class="card-body">
+              <strong data-i18n="fundamentals">Trading fundamentals</strong>
+              <small data-i18n="fundamentalsDesc">Start with the essentials</small>
+            </div>
+            <span class="card-arrow">↗</span>
           </button>
+
           <button class="feature-card clay" data-category="markets">
-            <span class="card-icon">◉</span><span class="card-kicker">02</span>
-            <strong data-i18n="markets">Financial markets</strong><small data-i18n="marketsDesc">Explore different markets</small><span class="card-arrow">↗</span>
+            <div class="card-top">
+              <span class="card-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </span>
+              <span class="card-kicker">02</span>
+            </div>
+            <div class="card-body">
+              <strong data-i18n="markets">Financial markets</strong>
+              <small data-i18n="marketsDesc">Explore different markets</small>
+            </div>
+            <span class="card-arrow">↗</span>
           </button>
+
           <button class="feature-card blue" data-category="charts">
-            <span class="card-icon">⌁</span><span class="card-kicker">03</span>
-            <strong data-i18n="charts">Charts & technical analysis</strong><small data-i18n="chartsDesc">Learn to read price action</small><span class="card-arrow">↗</span>
+            <div class="card-top">
+              <span class="card-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </span>
+              <span class="card-kicker">03</span>
+            </div>
+            <div class="card-body">
+              <strong data-i18n="charts">Charts & technical analysis</strong>
+              <small data-i18n="chartsDesc">Learn to read price action</small>
+            </div>
+            <span class="card-arrow">↗</span>
           </button>
+
           <button class="feature-card gold" data-category="risk">
-            <span class="card-icon">◇</span><span class="card-kicker">07</span>
-            <strong data-i18n="risk">Risk & psychology</strong><small data-i18n="riskDesc">Understand risk and behaviour</small><span class="card-arrow">↗</span>
+            <div class="card-top">
+              <span class="card-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <span class="card-kicker">07</span>
+            </div>
+            <div class="card-body">
+              <strong data-i18n="risk">Risk & psychology</strong>
+              <small data-i18n="riskDesc">Understand risk and behaviour</small>
+            </div>
+            <span class="card-arrow">↗</span>
           </button>
         </div>
 
         <div class="section-heading compact-heading">
-          <div><span class="eyebrow" data-i18n="yourJourney">YOUR JOURNEY</span><h2 data-i18n="continueLearning">Continue learning</h2></div>
+          <div>
+            <span class="eyebrow" data-i18n="yourJourney">YOUR JOURNEY</span>
+            <h2 data-i18n="continueLearning">Continue learning</h2>
+          </div>
         </div>
+
         <article class="continue-card">
-          <div class="continue-icon">✦</div>
-          <div class="continue-info"><strong data-i18n="welcomeLesson">Welcome to Master Index</strong><span data-i18n="welcomeLessonDesc">Begin with the foundations of trading.</span></div>
+          <div class="continue-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          </div>
+          <div class="continue-info">
+            <strong data-i18n="welcomeLesson">Welcome to Master Index</strong>
+            <span data-i18n="welcomeLessonDesc">Begin with the foundations of trading.</span>
+          </div>
           <button class="round-button" data-article="1.1.01" aria-label="Open lesson">→</button>
         </article>
-        <div class="notice"><span>ⓘ</span><p data-i18n="educationNotice">Educational content only. Trading involves risk, including the possible loss of capital.</p></div>
+
+        <div class="notice">
+          <span class="notice-icon">ⓘ</span>
+          <p data-i18n="educationNotice">Educational content only. Trading involves risk, including the possible loss of capital.</p>
+        </div>
       </section>
 
+      <!-- LEARN VIEW -->
       <section class="view" id="learnView">
-        <div class="page-intro"><span class="eyebrow" data-i18n="knowledgeLibrary">KNOWLEDGE LIBRARY</span><h1 data-i18n="exploreTopics">Explore trading topics</h1><p data-i18n="learnIntro">Choose a subject to explore its lessons and key concepts.</p></div>
+        <div class="page-intro">
+          <span class="eyebrow" data-i18n="knowledgeLibrary">KNOWLEDGE LIBRARY</span>
+          <h1 data-i18n="exploreTopics">Explore trading topics</h1>
+          <p data-i18n="learnIntro">Choose a subject to explore its lessons and key concepts.</p>
+        </div>
         <div class="category-list" id="categoryList"></div>
       </section>
 
+      <!-- SEARCH VIEW -->
       <section class="view" id="searchView">
-        <div class="page-intro"><span class="eyebrow" data-i18n="findKnowledge">FIND WHAT YOU NEED</span><h1 data-i18n="searchTitle">Search the library</h1><p data-i18n="searchIntro">Search by a topic, term or concept.</p></div>
-        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Try “Candlestick”, “Pip” or “Market”" data-placeholder="searchPlaceholder"><kbd>↵</kbd></label>
-        <div id="searchResults" class="results-list"><p class="muted" data-i18n="searchHint">Start typing to find lessons.</p></div>
+        <div class="page-intro">
+          <span class="eyebrow" data-i18n="findKnowledge">FIND WHAT YOU NEED</span>
+          <h1 data-i18n="searchTitle">Search the library</h1>
+          <p data-i18n="searchIntro">Search by a topic, term or concept.</p>
+        </div>
+        <label class="search-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Try “Candlestick”, “Pip” or “Market”" data-placeholder="searchPlaceholder">
+          <kbd>↵</kbd>
+        </label>
+        <div id="searchResults" class="results-list">
+          <p class="muted" data-i18n="searchHint">Start typing to find lessons.</p>
+        </div>
       </section>
 
+      <!-- SAVED VIEW -->
       <section class="view" id="savedView">
-        <div class="page-intro"><span class="eyebrow" data-i18n="yourCollection">YOUR COLLECTION</span><h1 data-i18n="savedTitle">Saved lessons</h1><p data-i18n="savedIntro">Your bookmarked lessons are kept on this device.</p></div>
+        <div class="page-intro">
+          <span class="eyebrow" data-i18n="yourCollection">YOUR COLLECTION</span>
+          <h1 data-i18n="savedTitle">Saved lessons</h1>
+          <p data-i18n="savedIntro">Your bookmarked lessons are kept on this device.</p>
+        </div>
         <div id="savedResults" class="results-list"></div>
       </section>
 
+      <!-- PROFILE VIEW -->
       <section class="view" id="profileView">
-        <div class="page-intro"><span class="eyebrow" data-i18n="personalSpace">PERSONAL SPACE</span><h1 data-i18n="profileTitle">Your profile</h1><p data-i18n="profileIntro">A simple place for your learning preferences.</p></div>
+        <div class="page-intro">
+          <span class="eyebrow" data-i18n="personalSpace">PERSONAL SPACE</span>
+          <h1 data-i18n="profileTitle">Your profile</h1>
+          <p data-i18n="profileIntro">A simple place for your learning preferences.</p>
+        </div>
         <div class="profile-card">
-          <div class="avatar">MI</div><div><strong data-i18n="guestLearner">Guest learner</strong><p data-i18n="localProfile">This first version stores bookmarks on this device.</p></div>
+          <div class="avatar">MI</div>
+          <div>
+            <strong data-i18n="guestLearner">Guest learner</strong>
+            <p data-i18n="localProfile">This first version stores bookmarks on this device.</p>
+          </div>
         </div>
         <div class="settings-card">
-          <div><strong data-i18n="languageSetting">App language</strong><p data-i18n="languageSettingDesc">Switch the complete interface language.</p></div>
+          <div>
+            <strong data-i18n="languageSetting">App language</strong>
+            <p data-i18n="languageSettingDesc">Switch the complete interface language.</p>
+          </div>
           <button class="secondary-button" id="profileLanguage">اردو / English</button>
         </div>
-        <div class="settings-card"><div><strong data-i18n="versionLabel">Version</strong><p>Master Index • 0.2.0</p></div><span class="status-pill">Starter build</span></div>
-        <div class="notice"><span>ⓘ</span><p data-i18n="accountFuture">Login, cloud sync and reading progress will be added in a later phase.</p></div>
+        <div class="settings-card">
+          <div>
+            <strong data-i18n="versionLabel">Version</strong>
+            <p>Master Index • 0.2.0</p>
+          </div>
+          <span class="status-pill">Natural Edition</span>
+        </div>
+        <div class="notice">
+          <span class="notice-icon">ⓘ</span>
+          <p data-i18n="accountFuture">Login, cloud sync and reading progress will be added in a later phase.</p>
+        </div>
       </section>
 
+      <!-- ARTICLE VIEW -->
       <section class="view" id="articleView">
         <button class="back-button" id="backFromArticle">← <span data-i18n="backToLibrary">Back</span></button>
         <article id="articleContent" class="article-content"></article>
       </section>
     </main>
 
+    <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav" aria-label="Main navigation">
-      <button class="nav-item active" data-view="home"><span>⌂</span><small data-i18n="navHome">Home</small></button>
-      <button class="nav-item" data-view="learn"><span>▤</span><small data-i18n="navLearn">Learn</small></button>
-      <button class="nav-item" data-view="search"><span>⌕</span><small data-i18n="navSearch">Search</small></button>
-      <button class="nav-item" data-view="saved"><span>♡</span><small data-i18n="navSaved">Saved</small></button>
-      <button class="nav-item" data-view="profile"><span>◯</span><small data-i18n="navProfile">Profile</small></button>
+      <button class="nav-item active" data-view="home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <small data-i18n="navHome">Home</small>
+      </button>
+      <button class="nav-item" data-view="learn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <small data-i18n="navLearn">Learn</small>
+      </button>
+      <button class="nav-item" data-view="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <small data-i18n="navSearch">Search</small>
+      </button>
+      <button class="nav-item" data-view="saved">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <small data-i18n="navSaved">Saved</small>
+      </button>
+      <button class="nav-item" data-view="profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <small data-i18n="navProfile">Profile</small>
+      </button>
     </nav>
   </div>
+
   <script src="assets/data/library.js"></script>
   <script src="assets/js/app.js"></script>
 </body>

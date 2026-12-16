@@ -3,39 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5f0">
+  <meta name="theme-color" content="#f4efe6">
   <meta name="description" content="Master Index — The complete trading knowledge library.">
-  <title>Master Index — Trading Knowledge Library</title>
+  <title>Master Index — Editorial Trading Library</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <div class="bg-decoration" aria-hidden="true">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
+  <!-- Subtle Organic Grain & Ambient Aura -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="aura aura-emerald"></div>
+    <div class="aura aura-terracotta"></div>
+    <div class="paper-grain"></div>
   </div>
 
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#" data-view="home" aria-label="Master Index Home">
-        <span class="brand-mark">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 17l6-6 4 4 8-8"/>
-            <path d="M17 7h4v4"/>
+        <div class="brand-emblem">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="7" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M8 19V13M14 19V9M20 19V11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="14" cy="6" r="1.5" fill="#d98a5f"/>
           </svg>
-        </span>
-        <span>
+        </div>
+        <div class="brand-text">
           <strong>MASTER INDEX</strong>
           <small data-i18n="tagline">The Trading Knowledge Library</small>
-        </span>
+        </div>
       </a>
+
       <div class="header-actions">
-        <button class="icon-button lang-btn" id="languageToggle" aria-label="Change language">اردو</button>
-        <button class="icon-button profile-shortcut" data-view="profile" aria-label="Profile">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M5 20c1.5-4 12.5-4 14 0"/>
-          </svg>
+        <div class="progress-badge" id="headerProgress" title="Completed Lessons">
+          <span class="dot"></span>
+          <span id="completedCount">0</span>/<span id="totalCount">10</span>
+        </div>
+        <button class="pill-toggle" id="languageToggle" aria-label="Change language">
+          <span class="globe-icon">🌐</span>
+          <span id="langLabel">اردو</span>
         </button>
       </div>
     </header>
@@ -43,71 +48,94 @@
     <main id="mainContent">
       <!-- HOME VIEW -->
       <section class="view active" id="homeView">
-        <div class="hero">
-          <div class="hero-copy">
-            <span class="eyebrow" data-i18n="heroEyebrow">LEARN • UNDERSTAND • GROW</span>
+        <!-- Editorial Split Hero -->
+        <div class="editorial-hero">
+          <div class="hero-content">
+            <div class="badge-row">
+              <span class="eyebrow" data-i18n="heroEyebrow">LEARN • UNDERSTAND • GROW</span>
+            </div>
             <h1 data-i18n="heroTitle">Your trading knowledge, <em>all in one place.</em></h1>
             <p data-i18n="heroText">Explore markets, understand charts and build your knowledge step by step.</p>
-            <div class="hero-cta-group">
+            
+            <div class="hero-actions">
               <button class="primary-button" data-view="learn">
                 <span data-i18n="exploreLibrary">Explore the library</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
+                <span class="btn-circle">↗</span>
+              </button>
+              <button class="ghost-button" data-article="1.1.01">
+                <span data-i18n="quickStart">Start Lesson 01</span>
               </button>
             </div>
           </div>
 
-          <div class="hero-art" aria-label="Interactive market growth illustration">
-            <svg class="hero-svg" viewBox="0 0 360 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Soft Organic Backdrop Circle -->
-              <circle cx="180" cy="150" r="118" fill="url(#naturalGlow)" opacity="0.75"/>
-              <circle cx="180" cy="150" r="95" stroke="#2d5a4c" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="6 6" class="spin-slow"/>
-              <circle cx="180" cy="150" r="128" stroke="#c87d4b" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 8" class="spin-reverse"/>
+          <!-- Unique Layered Market Compass & Botanical Chart SVG -->
+          <div class="hero-visual" aria-hidden="true">
+            <div class="visual-frame">
+              <svg class="compass-svg" viewBox="0 0 380 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Outer Rotating Astrolabe Rings -->
+                <circle cx="190" cy="160" r="134" stroke="#15332b" stroke-opacity="0.12" stroke-width="1"/>
+                <circle cx="190" cy="160" r="118" stroke="#b85d38" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="3 7" class="orbit-cw"/>
+                <circle cx="190" cy="160" r="94" stroke="#15332b" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="14 6" class="orbit-ccw"/>
 
-              <!-- Horizontal Reference Grid -->
-              <line x1="55" y1="90" x2="305" y2="90" stroke="#2d5a4c" stroke-opacity="0.1" stroke-width="1"/>
-              <line x1="55" y1="150" x2="305" y2="150" stroke="#2d5a4c" stroke-opacity="0.1" stroke-width="1"/>
-              <line x1="55" y1="210" x2="305" y2="210" stroke="#2d5a4c" stroke-opacity="0.1" stroke-width="1"/>
+                <!-- Botanical Leaf Accents -->
+                <path d="M56 160 C72 145, 92 145, 104 160 C92 175, 72 175, 56 160 Z" fill="#dce7e1" opacity="0.7"/>
+                <path d="M276 160 C288 145, 308 145, 324 160 C308 175, 288 175, 276 160 Z" fill="#f2dfd5" opacity="0.8"/>
 
-              <!-- Animated Natural Candlesticks -->
-              <!-- Candle 1 -->
-              <g class="svg-candle c-1">
-                <line x1="95" y1="145" x2="95" y2="225" stroke="#2d5a4c" stroke-width="2" stroke-linecap="round"/>
-                <rect x="85" y="165" width="20" height="42" rx="6" fill="#2d5a4c"/>
-              </g>
-              <!-- Candle 2 -->
-              <g class="svg-candle c-2">
-                <line x1="150" y1="115" x2="150" y2="205" stroke="#c87d4b" stroke-width="2" stroke-linecap="round"/>
-                <rect x="140" y="135" width="20" height="48" rx="6" fill="#c87d4b"/>
-              </g>
-              <!-- Candle 3 -->
-              <g class="svg-candle c-3">
-                <line x1="205" y1="95" x2="205" y2="180" stroke="#2d5a4c" stroke-width="2" stroke-linecap="round"/>
-                <rect x="195" y="110" width="20" height="50" rx="6" fill="#3b7563"/>
-              </g>
-              <!-- Candle 4 -->
-              <g class="svg-candle c-4">
-                <line x1="260" y1="60" x2="260" y2="150" stroke="#2d5a4c" stroke-width="2" stroke-linecap="round"/>
-                <rect x="250" y="75" width="20" height="56" rx="6" fill="#1f4438"/>
-              </g>
+                <!-- Floating Card Base inside SVG -->
+                <rect x="85" y="72" width="210" height="176" rx="24" fill="#ffffff" stroke="#dfd7c8" stroke-width="1.2" filter="url(#softShadow)"/>
 
-              <!-- Smooth Growth Curve -->
-              <path class="trend-line" d="M75 205 C120 190, 145 145, 185 135 C220 126, 240 90, 285 68" stroke="#c87d4b" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="285" cy="68" r="5.5" fill="#c87d4b" class="pulse-dot"/>
-              <circle cx="285" cy="68" r="11" stroke="#c87d4b" stroke-width="1.5" opacity="0.4" class="pulse-ring"/>
+                <!-- Grid Lines inside Card -->
+                <line x1="108" y1="112" x2="272" y2="112" stroke="#efe9de" stroke-width="1"/>
+                <line x1="108" y1="152" x2="272" y2="152" stroke="#efe9de" stroke-width="1"/>
+                <line x1="108" y1="192" x2="272" y2="192" stroke="#efe9de" stroke-width="1"/>
 
-              <defs>
-                <radialGradient id="naturalGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 150) rotate(90) scale(118)">
-                  <stop stop-color="#dfe9e3"/>
-                  <stop offset="1" stop-color="#f7f5f0" stop-opacity="0"/>
-                </radialGradient>
-              </defs>
-            </svg>
+                <!-- Animated Editorial Candlesticks -->
+                <g class="candle-group cg-1">
+                  <line x1="126" y1="148" x2="126" y2="215" stroke="#15332b" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="118" y="164" width="16" height="36" rx="5" fill="#15332b"/>
+                </g>
+                <g class="candle-group cg-2">
+                  <line x1="168" y1="124" x2="168" y2="196" stroke="#b85d38" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="160" y="140" width="16" height="40" rx="5" fill="#b85d38"/>
+                </g>
+                <g class="candle-group cg-3">
+                  <line x1="210" y1="106" x2="210" y2="178" stroke="#2c6354" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="202" y="120" width="16" height="44" rx="5" fill="#2c6354"/>
+                </g>
+                <g class="candle-group cg-4">
+                  <line x1="252" y1="88" x2="252" y2="158" stroke="#a67c37" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="244" y="100" width="16" height="42" rx="5" fill="#a67c37"/>
+                </g>
+
+                <!-- Golden Bezier Trajectory -->
+                <path class="trajectory-path" d="M110 202 C145 192, 165 154, 198 144 C226 135, 240 112, 268 95" stroke="#b85d38" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="268" cy="95" r="5" fill="#b85d38"/>
+                <circle cx="268" cy="95" r="11" stroke="#b85d38" stroke-width="1.5" class="beacon-pulse"/>
+
+                <!-- Floating Mini Pill Badges -->
+                <g class="float-tag tag-1">
+                  <rect x="38" y="64" width="96" height="32" rx="16" fill="#15332b"/>
+                  <circle cx="56" cy="80" r="4" fill="#68c9a8"/>
+                  <text x="68" y="84" fill="#f4efe6" font-size="10.5" font-weight="700" font-family="sans-serif">PRICE ACTION</text>
+                </g>
+
+                <g class="float-tag tag-2">
+                  <rect x="242" y="230" width="102" height="32" rx="16" fill="#b85d38"/>
+                  <circle cx="260" cy="246" r="4" fill="#fde3d7"/>
+                  <text x="272" y="250" fill="#ffffff" font-size="10.5" font-weight="700" font-family="sans-serif">RISK &amp; MIND</text>
+                </g>
+
+                <defs>
+                  <filter id="softShadow" x="65" y="56" width="250" height="216" filterUnits="userSpaceOnUse">
+                    <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#15332b" flood-opacity="0.08"/>
+                  </filter>
+                </defs>
+              </svg>
+            </div>
           </div>
         </div>
 
+        <!-- Bento Learning Paths -->
         <div class="section-heading">
           <div>
             <span class="eyebrow" data-i18n="startHere">START HERE</span>
@@ -116,64 +144,65 @@
           <button class="text-button" data-view="learn" data-i18n="viewAll">View all ↗</button>
         </div>
 
-        <div class="feature-grid">
-          <button class="feature-card sage" data-category="fundamentals">
-            <div class="card-top">
-              <span class="card-icon">
+        <div class="bento-grid">
+          <button class="bento-card card-emerald bento-wide" data-category="fundamentals">
+            <div class="bento-top">
+              <span class="bento-num">01</span>
+              <span class="bento-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
               </span>
-              <span class="card-kicker">01</span>
             </div>
-            <div class="card-body">
+            <div class="bento-bottom">
               <strong data-i18n="fundamentals">Trading fundamentals</strong>
               <small data-i18n="fundamentalsDesc">Start with the essentials</small>
             </div>
-            <span class="card-arrow">↗</span>
+            <span class="bento-arrow">↗</span>
           </button>
 
-          <button class="feature-card clay" data-category="markets">
-            <div class="card-top">
-              <span class="card-icon">
+          <button class="bento-card card-terracotta" data-category="markets">
+            <div class="bento-top">
+              <span class="bento-num">02</span>
+              <span class="bento-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
               </span>
-              <span class="card-kicker">02</span>
             </div>
-            <div class="card-body">
+            <div class="bento-bottom">
               <strong data-i18n="markets">Financial markets</strong>
               <small data-i18n="marketsDesc">Explore different markets</small>
             </div>
-            <span class="card-arrow">↗</span>
+            <span class="bento-arrow">↗</span>
           </button>
 
-          <button class="feature-card blue" data-category="charts">
-            <div class="card-top">
-              <span class="card-icon">
+          <button class="bento-card card-slate" data-category="charts">
+            <div class="bento-top">
+              <span class="bento-num">03</span>
+              <span class="bento-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
               </span>
-              <span class="card-kicker">03</span>
             </div>
-            <div class="card-body">
+            <div class="bento-bottom">
               <strong data-i18n="charts">Charts & technical analysis</strong>
               <small data-i18n="chartsDesc">Learn to read price action</small>
             </div>
-            <span class="card-arrow">↗</span>
+            <span class="bento-arrow">↗</span>
           </button>
 
-          <button class="feature-card gold" data-category="risk">
-            <div class="card-top">
-              <span class="card-icon">
+          <button class="bento-card card-brass bento-wide" data-category="risk">
+            <div class="bento-top">
+              <span class="bento-num">07</span>
+              <span class="bento-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </span>
-              <span class="card-kicker">07</span>
             </div>
-            <div class="card-body">
+            <div class="bento-bottom">
               <strong data-i18n="risk">Risk & psychology</strong>
               <small data-i18n="riskDesc">Understand risk and behaviour</small>
             </div>
-            <span class="card-arrow">↗</span>
+            <span class="bento-arrow">↗</span>
           </button>
         </div>
 
+        <!-- Continue Journey Ribbon -->
         <div class="section-heading compact-heading">
           <div>
             <span class="eyebrow" data-i18n="yourJourney">YOUR JOURNEY</span>
@@ -181,19 +210,17 @@
           </div>
         </div>
 
-        <article class="continue-card">
-          <div class="continue-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-          </div>
-          <div class="continue-info">
+        <article class="journey-ribbon" data-article="1.1.01">
+          <div class="journey-stamp">01</div>
+          <div class="journey-info">
             <strong data-i18n="welcomeLesson">Welcome to Master Index</strong>
             <span data-i18n="welcomeLessonDesc">Begin with the foundations of trading.</span>
           </div>
-          <button class="round-button" data-article="1.1.01" aria-label="Open lesson">→</button>
+          <button class="round-button" aria-label="Open lesson">→</button>
         </article>
 
         <div class="notice">
-          <span class="notice-icon">ⓘ</span>
+          <span class="notice-icon">✦</span>
           <p data-i18n="educationNotice">Educational content only. Trading involves risk, including the possible loss of capital.</p>
         </div>
       </section>
@@ -216,7 +243,7 @@
           <p data-i18n="searchIntro">Search by a topic, term or concept.</p>
         </div>
         <label class="search-box">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
@@ -247,9 +274,13 @@
         </div>
         <div class="profile-card">
           <div class="avatar">MI</div>
-          <div>
+          <div class="profile-meta">
             <strong data-i18n="guestLearner">Guest learner</strong>
             <p data-i18n="localProfile">This first version stores bookmarks on this device.</p>
+          </div>
+          <div class="profile-stat">
+            <span id="profileCompletedNum">0%</span>
+            <small data-i18n="progressLabel">Progress</small>
           </div>
         </div>
         <div class="settings-card">
@@ -262,12 +293,12 @@
         <div class="settings-card">
           <div>
             <strong data-i18n="versionLabel">Version</strong>
-            <p>Master Index • 0.2.0</p>
+            <p>Master Index • Editorial 0.3.0</p>
           </div>
-          <span class="status-pill">Natural Edition</span>
+          <span class="status-pill">Botanical Edition</span>
         </div>
         <div class="notice">
-          <span class="notice-icon">ⓘ</span>
+          <span class="notice-icon">✦</span>
           <p data-i18n="accountFuture">Login, cloud sync and reading progress will be added in a later phase.</p>
         </div>
       </section>
@@ -279,8 +310,8 @@
       </section>
     </main>
 
-    <!-- BOTTOM NAVIGATION -->
-    <nav class="bottom-nav" aria-label="Main navigation">
+    <!-- FLOATING PILL DOCK NAVIGATION -->
+    <nav class="floating-dock" aria-label="Main navigation">
       <button class="nav-item active" data-view="home">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <small data-i18n="navHome">Home</small>

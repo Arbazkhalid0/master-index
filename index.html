@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#394a40">
+  <meta name="description" content="Master Index — The complete trading knowledge library.">
+  <title>Master Index — Trading Knowledge Library</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" data-view="home" aria-label="Master Index Home">
+        <span class="brand-mark">MI</span>
+        <span><strong>MASTER INDEX</strong><small data-i18n="tagline">The Trading Knowledge Library</small></span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-button" id="languageToggle" aria-label="Change language">اردو</button>
+        <button class="icon-button profile-shortcut" data-view="profile" aria-label="Profile">◎</button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section class="view active" id="homeView">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow" data-i18n="heroEyebrow">LEARN • UNDERSTAND • GROW</span>
+            <h1 data-i18n="heroTitle">Your trading knowledge, <em>all in one place.</em></h1>
+            <p data-i18n="heroText">Explore markets, understand charts and build your knowledge step by step.</p>
+            <button class="primary-button" data-view="learn"><span data-i18n="exploreLibrary">Explore the library</span><span>↗</span></button>
+          </div>
+          <div class="hero-art" aria-label="Decorative candlestick illustration">
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <div class="candles">
+              <i class="wick wick-a"></i><i class="candle candle-a"></i>
+              <i class="wick wick-b"></i><i class="candle candle-b"></i>
+              <i class="wick wick-c"></i><i class="candle candle-c"></i>
+              <i class="wick wick-d"></i><i class="candle candle-d"></i>
+            </div>
+            <span class="art-spark spark-a">✦</span><span class="art-spark spark-b">✧</span>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="eyebrow" data-i18n="startHere">START HERE</span><h2 data-i18n="learningPaths">Learning paths</h2></div>
+          <button class="text-button" data-view="learn" data-i18n="viewAll">View all ↗</button>
+        </div>
+        <div class="feature-grid">
+          <button class="feature-card sage" data-category="fundamentals">
+            <span class="card-icon">⌂</span><span class="card-kicker">01</span>
+            <strong data-i18n="fundamentals">Trading fundamentals</strong><small data-i18n="fundamentalsDesc">Start with the essentials</small><span class="card-arrow">↗</span>
+          </button>
+          <button class="feature-card clay" data-category="markets">
+            <span class="card-icon">◉</span><span class="card-kicker">02</span>
+            <strong data-i18n="markets">Financial markets</strong><small data-i18n="marketsDesc">Explore different markets</small><span class="card-arrow">↗</span>
+          </button>
+          <button class="feature-card blue" data-category="charts">
+            <span class="card-icon">⌁</span><span class="card-kicker">03</span>
+            <strong data-i18n="charts">Charts & technical analysis</strong><small data-i18n="chartsDesc">Learn to read price action</small><span class="card-arrow">↗</span>
+          </button>
+          <button class="feature-card gold" data-category="risk">
+            <span class="card-icon">◇</span><span class="card-kicker">07</span>
+            <strong data-i18n="risk">Risk & psychology</strong><small data-i18n="riskDesc">Understand risk and behaviour</small><span class="card-arrow">↗</span>
+          </button>
+        </div>
+
+        <div class="section-heading compact-heading">
+          <div><span class="eyebrow" data-i18n="yourJourney">YOUR JOURNEY</span><h2 data-i18n="continueLearning">Continue learning</h2></div>
+        </div>
+        <article class="continue-card">
+          <div class="continue-icon">✦</div>
+          <div class="continue-info"><strong data-i18n="welcomeLesson">Welcome to Master Index</strong><span data-i18n="welcomeLessonDesc">Begin with the foundations of trading.</span></div>
+          <button class="round-button" data-article="1.1.01" aria-label="Open lesson">→</button>
+        </article>
+        <div class="notice"><span>ⓘ</span><p data-i18n="educationNotice">Educational content only. Trading involves risk, including the possible loss of capital.</p></div>
+      </section>
+
+      <section class="view" id="learnView">
+        <div class="page-intro"><span class="eyebrow" data-i18n="knowledgeLibrary">KNOWLEDGE LIBRARY</span><h1 data-i18n="exploreTopics">Explore trading topics</h1><p data-i18n="learnIntro">Choose a subject to explore its lessons and key concepts.</p></div>
+        <div class="category-list" id="categoryList"></div>
+      </section>
+
+      <section class="view" id="searchView">
+        <div class="page-intro"><span class="eyebrow" data-i18n="findKnowledge">FIND WHAT YOU NEED</span><h1 data-i18n="searchTitle">Search the library</h1><p data-i18n="searchIntro">Search by a topic, term or concept.</p></div>
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Try “Candlestick”, “Pip” or “Market”" data-placeholder="searchPlaceholder"><kbd>↵</kbd></label>
+        <div id="searchResults" class="results-list"><p class="muted" data-i18n="searchHint">Start typing to find lessons.</p></div>
+      </section>
+
+      <section class="view" id="savedView">
+        <div class="page-intro"><span class="eyebrow" data-i18n="yourCollection">YOUR COLLECTION</span><h1 data-i18n="savedTitle">Saved lessons</h1><p data-i18n="savedIntro">Your bookmarked lessons are kept on this device.</p></div>
+        <div id="savedResults" class="results-list"></div>
+      </section>
+
+      <section class="view" id="profileView">
+        <div class="page-intro"><span class="eyebrow" data-i18n="personalSpace">PERSONAL SPACE</span><h1 data-i18n="profileTitle">Your profile</h1><p data-i18n="profileIntro">A simple place for your learning preferences.</p></div>
+        <div class="profile-card">
+          <div class="avatar">MI</div><div><strong data-i18n="guestLearner">Guest learner</strong><p data-i18n="localProfile">This first version stores bookmarks on this device.</p></div>
+        </div>
+        <div class="settings-card">
+          <div><strong data-i18n="languageSetting">App language</strong><p data-i18n="languageSettingDesc">Switch the complete interface language.</p></div>
+          <button class="secondary-button" id="profileLanguage">اردو / English</button>
+        </div>
+        <div class="settings-card"><div><strong data-i18n="versionLabel">Version</strong><p>Master Index • 0.1.0</p></div><span class="status-pill">Starter build</span></div>
+        <div class="notice"><span>ⓘ</span><p data-i18n="accountFuture">Login, cloud sync and reading progress will be added in a later phase.</p></div>
+      </section>
+
+      <section class="view" id="articleView">
+        <button class="back-button" id="backFromArticle">← <span data-i18n="backToLibrary">Back</span></button>
+        <article id="articleContent" class="article-content"></article>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="home"><span>⌂</span><small data-i18n="navHome">Home</small></button>
+      <button class="nav-item" data-view="learn"><span>▤</span><small data-i18n="navLearn">Learn</small></button>
+      <button class="nav-item" data-view="search"><span>⌕</span><small data-i18n="navSearch">Search</small></button>
+      <button class="nav-item" data-view="saved"><span>♡</span><small data-i18n="navSaved">Saved</small></button>
+      <button class="nav-item" data-view="profile"><span>◯</span><small data-i18n="navProfile">Profile</small></button>
+    </nav>
+  </div>
+  <script src="assets/data/library.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

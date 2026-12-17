@@ -5,8 +5,8 @@
 
   const translations = {
     en: {
-      tagline: "The Trading Knowledge Library",
-      heroEyebrow: "LEARN • UNDERSTAND • GROW",
+      tagline: "Trading Knowledge Terminal",
+      heroEyebrow: "LEARN • ANALYZE • EXECUTE",
       heroTitle: 'Your trading knowledge, <em>all in one place.</em>',
       heroText: "Explore markets, understand charts and build your knowledge step by step.",
       exploreLibrary: "Explore the library",
@@ -43,7 +43,7 @@
       profileIntro: "A simple place for your learning preferences.",
       guestLearner: "Guest learner",
       localProfile: "This version stores bookmarks and progress on this device.",
-      progressLabel: "Completed",
+      progressLabel: "DONE",
       languageSetting: "App language",
       languageSettingDesc: "Switch the complete interface language.",
       versionLabel: "Version",
@@ -66,8 +66,8 @@
       noResults: "No matching lessons found."
     },
     ur: {
-      tagline: "ٹریڈنگ کی مکمل علمی لائبریری",
-      heroEyebrow: "سیکھیں • سمجھیں • آگے بڑھیں",
+      tagline: "ٹریڈنگ نالج ٹرمینل",
+      heroEyebrow: "سیکھیں • تجزیہ کریں • آگے بڑھیں",
       heroTitle: 'ٹریڈنگ کا علم، <em>ایک ہی جگہ۔</em>',
       heroText: "مارکیٹس کو دریافت کریں، چارٹس سمجھیں اور مرحلہ وار اپنا علم بڑھائیں۔",
       exploreLibrary: "لائبریری دیکھیں",
@@ -148,55 +148,29 @@
     if ($("#profileCompletedNum")) $("#profileCompletedNum").textContent = pct + "%";
   }
 
-  function getLessonArtwork(id) {
+  function getLessonSVG(id) {
     if (id.startsWith("1.7")) {
-      // Bid / Ask / Spread Visual
       return `
-        <svg viewBox="0 0 340 165" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="42" y="45" width="105" height="75" rx="16" fill="#15332b"/>
-          <text x="94" y="76" text-anchor="middle" fill="#8ee0c2" font-size="11" font-weight="700" font-family="sans-serif">BID PRICE</text>
-          <text x="94" y="100" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800" font-family="sans-serif">1.0842</text>
-
-          <rect x="193" y="45" width="105" height="75" rx="16" fill="#b85d38"/>
-          <text x="245" y="76" text-anchor="middle" fill="#fde0d2" font-size="11" font-weight="700" font-family="sans-serif">ASK PRICE</text>
-          <text x="245" y="100" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800" font-family="sans-serif">1.0845</text>
-
-          <line x1="147" y1="82" x2="193" y2="82" stroke="#15332b" stroke-width="2" stroke-dasharray="3 3"/>
-          <rect x="148" y="20" width="44" height="22" rx="11" fill="#a67c37"/>
-          <text x="170" y="34" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="sans-serif">SPREAD</text>
+        <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="34" width="108" height="72" rx="10" fill="rgba(8,153,129,0.14)" stroke="#089981"/>
+          <text x="82" y="64" text-anchor="middle" fill="#089981" font-size="11" font-weight="800" font-family="monospace">BID</text>
+          <text x="82" y="88" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800" font-family="monospace">2648.20</text>
+          <rect x="184" y="34" width="108" height="72" rx="10" fill="rgba(242,54,69,0.14)" stroke="#f23645"/>
+          <text x="238" y="64" text-anchor="middle" fill="#f23645" font-size="11" font-weight="800" font-family="monospace">ASK</text>
+          <text x="238" y="88" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800" font-family="monospace">2648.50</text>
+          <line x1="136" y1="70" x2="184" y2="70" stroke="#f0b90b" stroke-width="2" stroke-dasharray="3 3"/>
         </svg>`;
     }
-    if (id.startsWith("1.3")) {
-      // Market Network Visual
-      return `
-        <svg viewBox="0 0 340 165" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="170" cy="82" r="56" stroke="#15332b" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <line x1="90" y1="82" x2="250" y2="82" stroke="#b85d38" stroke-width="2"/>
-          <circle cx="90" cy="82" r="22" fill="#15332b"/>
-          <text x="90" y="86" text-anchor="middle" fill="#f4efe6" font-size="10" font-weight="700" font-family="sans-serif">BUYER</text>
-          <circle cx="250" cy="82" r="22" fill="#b85d38"/>
-          <text x="250" y="86" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" font-family="sans-serif">SELLER</text>
-          <circle cx="170" cy="82" r="28" fill="#ffffff" stroke="#15332b" stroke-width="2"/>
-          <text x="170" y="86" text-anchor="middle" fill="#15332b" font-size="10" font-weight="800" font-family="sans-serif">MARKET</text>
-        </svg>`;
-    }
-    // Default Candlesticks & Growth Visual
     return `
-      <svg viewBox="0 0 340 165" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="170" cy="82" r="64" stroke="#15332b" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <path d="M45 124 Q 105 112, 152 78 T 288 36" stroke="#b85d38" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-        <g class="candle-group cg-1">
-          <line x1="100" y1="74" x2="100" y2="132" stroke="#15332b" stroke-width="2"/>
-          <rect x="92" y="88" width="16" height="30" rx="5" fill="#15332b"/>
-        </g>
-        <g class="candle-group cg-2">
-          <line x1="170" y1="50" x2="170" y2="114" stroke="#b85d38" stroke-width="2"/>
-          <rect x="162" y="64" width="16" height="34" rx="5" fill="#b85d38"/>
-        </g>
-        <g class="candle-group cg-3">
-          <line x1="240" y1="28" x2="240" y2="94" stroke="#28594b" stroke-width="2"/>
-          <rect x="232" y="42" width="16" height="38" rx="5" fill="#28594b"/>
-        </g>
+      <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="20" y1="108" x2="300" y2="108" stroke="#2a313d" stroke-width="1"/>
+        <line x1="20" y1="70" x2="300" y2="70" stroke="#2a313d" stroke-width="1"/>
+        <line x1="20" y1="32" x2="300" y2="32" stroke="#2a313d" stroke-width="1"/>
+        <path d="M25 110 C80 96, 120 75, 175 68 T 290 28" stroke="#f0b90b" stroke-width="2" fill="none"/>
+        <line x1="75" y1="62" x2="75" y2="118" stroke="#089981" stroke-width="2"/><rect x="67" y="76" width="16" height="28" rx="2" fill="#089981"/>
+        <line x1="135" y1="54" x2="135" y2="102" stroke="#f23645" stroke-width="2"/><rect x="127" y="64" width="16" height="24" rx="2" fill="#f23645"/>
+        <line x1="195" y1="38" x2="195" y2="90" stroke="#089981" stroke-width="2"/><rect x="187" y="48" width="16" height="32" rx="2" fill="#089981"/>
+        <line x1="255" y1="20" x2="255" y2="74" stroke="#089981" stroke-width="2"/><rect x="247" y="30" width="16" height="34" rx="2" fill="#089981"/>
       </svg>`;
   }
 
@@ -215,7 +189,7 @@
       el.placeholder = tr(el.dataset.placeholder);
     });
 
-    $("#langLabel").textContent = lang === "en" ? "اردو" : "English";
+    $("#languageToggle").textContent = lang === "en" ? "اردو" : "English";
 
     renderCategories();
     renderSearch($("#searchInput").value);
@@ -264,7 +238,7 @@
           <small>${lessonSummary(l)}</small>
         </button>
         <button class="bookmark-button" data-save="${l.id}" aria-label="Save lesson">
-          ${saved.has(l.id) ? "♥" : "♡"}
+          ${saved.has(l.id) ? "★" : "☆"}
         </button>
       </div>
     `).join("");
@@ -320,13 +294,13 @@
     const isDone = completed.has(l.id);
 
     $("#articleContent").innerHTML = `
-      <div class="article-illustration">${getLessonArtwork(l.id)}</div>
+      <div class="article-illustration">${getLessonSVG(l.id)}</div>
       <span class="eyebrow">${c ? catName(c) : "MASTER INDEX"} · ${l.id}</span>
       <h1>${lessonName(l)}</h1>
       <p class="article-meta">${l.alt}</p>
       <div class="article-actions">
-        <button class="primary-button" data-save="${l.id}">
-          <span>${saved.has(l.id) ? "♥ " + tr("savedLesson") : "♡ " + tr("saveLesson")}</span>
+        <button class="btn-bull" data-save="${l.id}">
+          ${saved.has(l.id) ? "★ " + tr("savedLesson") : "☆ " + tr("saveLesson")}
         </button>
         <button class="complete-button ${isDone ? "is-done" : ""}" data-complete="${l.id}">
           ${isDone ? tr("completedLesson") : tr("markComplete")}
@@ -336,21 +310,18 @@
       <p>${body}</p>
       <h2>${tr("keyPoints")}</h2>
       <ul>${keys.map(k => `<li>${k}</li>`).join("")}</ul>
-      <div class="notice">
-        <span class="notice-icon">✦</span>
+      <div class="risk-banner">
+        <span class="risk-icon">⚠</span>
         <p>${tr("educationNotice")}</p>
       </div>
-      <p class="muted" style="margin-top:22px">${tr("relatedNote")}</p>
+      <p class="muted" style="margin-top:18px">${tr("relatedNote")}</p>
     `;
     showView("article");
   }
 
   document.addEventListener("click", e => {
     const view = e.target.closest("[data-view]");
-    if (view) {
-      showView(view.dataset.view);
-      return;
-    }
+    if (view) { showView(view.dataset.view); return; }
 
     const cat = e.target.closest("[data-category]");
     if (cat) {
@@ -364,8 +335,7 @@
             <span class="eyebrow">${c.number}</span>
             <h1>${catName(c)}</h1>
             <p>${lang === "ur" ? c.descUr : c.descEn}</p>
-          </div>
-        `;
+          </div>`;
         const wrap = document.createElement("div");
         wrap.className = "results-list";
         $("#categoryList").appendChild(wrap);
@@ -376,22 +346,13 @@
     }
 
     const save = e.target.closest("[data-save]");
-    if (save) {
-      toggleSaved(save.dataset.save);
-      return;
-    }
+    if (save) { toggleSaved(save.dataset.save); return; }
 
     const comp = e.target.closest("[data-complete]");
-    if (comp) {
-      toggleCompleted(comp.dataset.complete);
-      return;
-    }
+    if (comp) { toggleCompleted(comp.dataset.complete); return; }
 
     const lesson = e.target.closest("[data-article]");
-    if (lesson) {
-      openArticle(lesson.dataset.article);
-      return;
-    }
+    if (lesson) { openArticle(lesson.dataset.article); return; }
 
     if (e.target.id === "allCategories") renderCategories();
   });

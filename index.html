@@ -3,139 +3,126 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4efe6">
-  <meta name="description" content="Master Index — The complete trading knowledge library.">
-  <title>Master Index — Editorial Trading Library</title>
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Master Index — Professional Trading Knowledge Terminal.">
+  <title>Master Index — Trading Knowledge Terminal</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <!-- Subtle Organic Grain & Ambient Aura -->
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="aura aura-emerald"></div>
-    <div class="aura aura-terracotta"></div>
-    <div class="paper-grain"></div>
+  <!-- Live Scrolling Market Ticker -->
+  <div class="ticker-bar" aria-hidden="true">
+    <div class="ticker-track">
+      <span><b>XAU/USD</b> <em class="bull">+1.24% ▲</em></span>
+      <span><b>EUR/USD</b> <em class="bear">-0.18% ▼</em></span>
+      <span><b>BTC/USD</b> <em class="bull">+3.42% ▲</em></span>
+      <span><b>GBP/JPY</b> <em class="bull">+0.65% ▲</em></span>
+      <span><b>NAS100</b> <em class="bear">-0.32% ▼</em></span>
+      <span><b>USOIL</b> <em class="bull">+0.91% ▲</em></span>
+      <span><b>SPX500</b> <em class="bull">+0.54% ▲</em></span>
+      <!-- Duplicate for seamless loop -->
+      <span><b>XAU/USD</b> <em class="bull">+1.24% ▲</em></span>
+      <span><b>EUR/USD</b> <em class="bear">-0.18% ▼</em></span>
+      <span><b>BTC/USD</b> <em class="bull">+3.42% ▲</em></span>
+      <span><b>GBP/JPY</b> <em class="bull">+0.65% ▲</em></span>
+      <span><b>NAS100</b> <em class="bear">-0.32% ▼</em></span>
+      <span><b>USOIL</b> <em class="bull">+0.91% ▲</em></span>
+      <span><b>SPX500</b> <em class="bull">+0.54% ▲</em></span>
+    </div>
   </div>
 
   <div class="app-shell">
+    <!-- Top Terminal Header -->
     <header class="topbar">
       <a class="brand" href="#" data-view="home" aria-label="Master Index Home">
-        <div class="brand-emblem">
-          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
-            <rect x="2" y="2" width="24" height="24" rx="7" stroke="currentColor" stroke-width="1.8"/>
-            <path d="M8 19V13M14 19V9M20 19V11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="14" cy="6" r="1.5" fill="#d98a5f"/>
+        <span class="brand-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="9" width="4" height="9" rx="1" fill="#089981"/>
+            <line x1="6" y1="5" x2="6" y2="21" stroke="#089981" stroke-width="1.6"/>
+            <rect x="10" y="6" width="4" height="8" rx="1" fill="#f23645"/>
+            <line x1="12" y1="3" x2="12" y2="18" stroke="#f23645" stroke-width="1.6"/>
+            <rect x="16" y="4" width="4" height="11" rx="1" fill="#089981"/>
+            <line x1="18" y1="2" x2="18" y2="19" stroke="#089981" stroke-width="1.6"/>
           </svg>
-        </div>
-        <div class="brand-text">
+        </span>
+        <div>
           <strong>MASTER INDEX</strong>
-          <small data-i18n="tagline">The Trading Knowledge Library</small>
+          <small data-i18n="tagline">Trading Knowledge Terminal</small>
         </div>
       </a>
 
       <div class="header-actions">
-        <div class="progress-badge" id="headerProgress" title="Completed Lessons">
-          <span class="dot"></span>
+        <div class="live-status">
+          <span class="pulse-led"></span>
           <span id="completedCount">0</span>/<span id="totalCount">10</span>
         </div>
-        <button class="pill-toggle" id="languageToggle" aria-label="Change language">
-          <span class="globe-icon">🌐</span>
-          <span id="langLabel">اردو</span>
-        </button>
+        <button class="lang-switch" id="languageToggle" aria-label="Change language">اردو</button>
       </div>
     </header>
 
     <main id="mainContent">
       <!-- HOME VIEW -->
       <section class="view active" id="homeView">
-        <!-- Editorial Split Hero -->
-        <div class="editorial-hero">
-          <div class="hero-content">
-            <div class="badge-row">
-              <span class="eyebrow" data-i18n="heroEyebrow">LEARN • UNDERSTAND • GROW</span>
+        <div class="terminal-hero">
+          <div class="hero-left">
+            <div class="terminal-tag">
+              <span class="tag-dot"></span>
+              <span data-i18n="heroEyebrow">LEARN • ANALYZE • EXECUTE</span>
             </div>
             <h1 data-i18n="heroTitle">Your trading knowledge, <em>all in one place.</em></h1>
             <p data-i18n="heroText">Explore markets, understand charts and build your knowledge step by step.</p>
-            
-            <div class="hero-actions">
-              <button class="primary-button" data-view="learn">
+            <div class="hero-btns">
+              <button class="btn-bull" data-view="learn">
                 <span data-i18n="exploreLibrary">Explore the library</span>
-                <span class="btn-circle">↗</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </button>
-              <button class="ghost-button" data-article="1.1.01">
+              <button class="btn-outline" data-article="1.1.01">
                 <span data-i18n="quickStart">Start Lesson 01</span>
               </button>
             </div>
           </div>
 
-          <!-- Unique Layered Market Compass & Botanical Chart SVG -->
-          <div class="hero-visual" aria-hidden="true">
-            <div class="visual-frame">
-              <svg class="compass-svg" viewBox="0 0 380 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Outer Rotating Astrolabe Rings -->
-                <circle cx="190" cy="160" r="134" stroke="#15332b" stroke-opacity="0.12" stroke-width="1"/>
-                <circle cx="190" cy="160" r="118" stroke="#b85d38" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="3 7" class="orbit-cw"/>
-                <circle cx="190" cy="160" r="94" stroke="#15332b" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="14 6" class="orbit-ccw"/>
-
-                <!-- Botanical Leaf Accents -->
-                <path d="M56 160 C72 145, 92 145, 104 160 C92 175, 72 175, 56 160 Z" fill="#dce7e1" opacity="0.7"/>
-                <path d="M276 160 C288 145, 308 145, 324 160 C308 175, 288 175, 276 160 Z" fill="#f2dfd5" opacity="0.8"/>
-
-                <!-- Floating Card Base inside SVG -->
-                <rect x="85" y="72" width="210" height="176" rx="24" fill="#ffffff" stroke="#dfd7c8" stroke-width="1.2" filter="url(#softShadow)"/>
-
-                <!-- Grid Lines inside Card -->
-                <line x1="108" y1="112" x2="272" y2="112" stroke="#efe9de" stroke-width="1"/>
-                <line x1="108" y1="152" x2="272" y2="152" stroke="#efe9de" stroke-width="1"/>
-                <line x1="108" y1="192" x2="272" y2="192" stroke="#efe9de" stroke-width="1"/>
-
-                <!-- Animated Editorial Candlesticks -->
-                <g class="candle-group cg-1">
-                  <line x1="126" y1="148" x2="126" y2="215" stroke="#15332b" stroke-width="2" stroke-linecap="round"/>
-                  <rect x="118" y="164" width="16" height="36" rx="5" fill="#15332b"/>
-                </g>
-                <g class="candle-group cg-2">
-                  <line x1="168" y1="124" x2="168" y2="196" stroke="#b85d38" stroke-width="2" stroke-linecap="round"/>
-                  <rect x="160" y="140" width="16" height="40" rx="5" fill="#b85d38"/>
-                </g>
-                <g class="candle-group cg-3">
-                  <line x1="210" y1="106" x2="210" y2="178" stroke="#2c6354" stroke-width="2" stroke-linecap="round"/>
-                  <rect x="202" y="120" width="16" height="44" rx="5" fill="#2c6354"/>
-                </g>
-                <g class="candle-group cg-4">
-                  <line x1="252" y1="88" x2="252" y2="158" stroke="#a67c37" stroke-width="2" stroke-linecap="round"/>
-                  <rect x="244" y="100" width="16" height="42" rx="5" fill="#a67c37"/>
-                </g>
-
-                <!-- Golden Bezier Trajectory -->
-                <path class="trajectory-path" d="M110 202 C145 192, 165 154, 198 144 C226 135, 240 112, 268 95" stroke="#b85d38" stroke-width="2.6" stroke-linecap="round"/>
-                <circle cx="268" cy="95" r="5" fill="#b85d38"/>
-                <circle cx="268" cy="95" r="11" stroke="#b85d38" stroke-width="1.5" class="beacon-pulse"/>
-
-                <!-- Floating Mini Pill Badges -->
-                <g class="float-tag tag-1">
-                  <rect x="38" y="64" width="96" height="32" rx="16" fill="#15332b"/>
-                  <circle cx="56" cy="80" r="4" fill="#68c9a8"/>
-                  <text x="68" y="84" fill="#f4efe6" font-size="10.5" font-weight="700" font-family="sans-serif">PRICE ACTION</text>
-                </g>
-
-                <g class="float-tag tag-2">
-                  <rect x="242" y="230" width="102" height="32" rx="16" fill="#b85d38"/>
-                  <circle cx="260" cy="246" r="4" fill="#fde3d7"/>
-                  <text x="272" y="250" fill="#ffffff" font-size="10.5" font-weight="700" font-family="sans-serif">RISK &amp; MIND</text>
-                </g>
-
-                <defs>
-                  <filter id="softShadow" x="65" y="56" width="250" height="216" filterUnits="userSpaceOnUse">
-                    <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#15332b" flood-opacity="0.08"/>
-                  </filter>
-                </defs>
-              </svg>
+          <!-- Live Animated Candlestick Chart Window -->
+          <div class="chart-window" aria-hidden="true">
+            <div class="chart-header">
+              <span class="pair-name">XAUUSD · 5M</span>
+              <span class="pair-badge">LIVE CHART</span>
             </div>
+            <svg class="live-chart-svg" viewBox="0 0 360 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Horizontal Price Grid -->
+              <line x1="0" y1="42" x2="360" y2="42" stroke="#21262d" stroke-width="1"/>
+              <line x1="0" y1="84" x2="360" y2="84" stroke="#21262d" stroke-width="1"/>
+              <line x1="0" y1="126" x2="360" y2="126" stroke="#21262d" stroke-width="1"/>
+              <line x1="0" y1="168" x2="360" y2="168" stroke="#21262d" stroke-width="1"/>
+
+              <!-- Resistance & Support Dashed Lines -->
+              <line x1="0" y1="54" x2="360" y2="54" stroke="#f0b90b" stroke-width="1" stroke-dasharray="4 4" opacity="0.55"/>
+              <line x1="0" y1="158" x2="360" y2="158" stroke="#089981" stroke-width="1" stroke-dasharray="4 4" opacity="0.55"/>
+
+              <!-- Moving Average Line -->
+              <path class="ma-line" d="M12 162 C 65 150, 100 132, 148 124 C 195 116, 232 95, 282 78 C 312 68, 332 58, 348 48" stroke="#f0b90b" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Bullish & Bearish Animated Candlesticks -->
+              <g class="cdl d1"><line x1="32" y1="138" x2="32" y2="180" stroke="#089981" stroke-width="1.6"/><rect x="25" y="148" width="14" height="24" rx="2" fill="#089981"/></g>
+              <g class="cdl d2"><line x1="64" y1="126" x2="64" y2="168" stroke="#f23645" stroke-width="1.6"/><rect x="57" y="136" width="14" height="19" rx="2" fill="#f23645"/></g>
+              <g class="cdl d3"><line x1="96" y1="115" x2="96" y2="162" stroke="#089981" stroke-width="1.6"/><rect x="89" y="124" width="14" height="28" rx="2" fill="#089981"/></g>
+              <g class="cdl d4"><line x1="128" y1="100" x2="128" y2="145" stroke="#089981" stroke-width="1.6"/><rect x="121" y="108" width="14" height="26" rx="2" fill="#089981"/></g>
+              <g class="cdl d5"><line x1="160" y1="95" x2="160" y2="142" stroke="#f23645" stroke-width="1.6"/><rect x="153" y="105" width="14" height="22" rx="2" fill="#f23645"/></g>
+              <g class="cdl d6"><line x1="192" y1="104" x2="192" y2="148" stroke="#f23645" stroke-width="1.6"/><rect x="185" y="114" width="14" height="20" rx="2" fill="#f23645"/></g>
+              <g class="cdl d7"><line x1="224" y1="86" x2="224" y2="136" stroke="#089981" stroke-width="1.6"/><rect x="217" y="96" width="14" height="30" rx="2" fill="#089981"/></g>
+              <g class="cdl d8"><line x1="256" y1="68" x2="256" y2="115" stroke="#089981" stroke-width="1.6"/><rect x="249" y="76" width="14" height="28" rx="2" fill="#089981"/></g>
+              <g class="cdl d9"><line x1="288" y1="60" x2="288" y2="104" stroke="#f23645" stroke-width="1.6"/><rect x="281" y="70" width="14" height="18" rx="2" fill="#f23645"/></g>
+              <g class="cdl d10 live-candle"><line x1="320" y1="36" x2="320" y2="90" stroke="#089981" stroke-width="1.8"/><rect x="313" y="46" width="14" height="34" rx="2" fill="#089981"/></g>
+
+              <!-- Active Price Line -->
+              <line x1="0" y1="46" x2="360" y2="46" stroke="#089981" stroke-width="1" stroke-dasharray="2 2"/>
+              <rect x="304" y="36" width="52" height="18" rx="4" fill="#089981"/>
+              <text x="330" y="48.5" text-anchor="middle" fill="#0d1117" font-size="9" font-weight="800" font-family="monospace">2648.5</text>
+            </svg>
           </div>
         </div>
 
-        <!-- Bento Learning Paths -->
+        <!-- Learning Modules Grid -->
         <div class="section-heading">
           <div>
             <span class="eyebrow" data-i18n="startHere">START HERE</span>
@@ -144,65 +131,49 @@
           <button class="text-button" data-view="learn" data-i18n="viewAll">View all ↗</button>
         </div>
 
-        <div class="bento-grid">
-          <button class="bento-card card-emerald bento-wide" data-category="fundamentals">
-            <div class="bento-top">
-              <span class="bento-num">01</span>
-              <span class="bento-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-              </span>
+        <div class="module-grid">
+          <button class="module-card bull-card" data-category="fundamentals">
+            <div class="mod-top">
+              <span class="mod-num">01</span>
+              <span class="mod-pill bull-pill">CORE</span>
             </div>
-            <div class="bento-bottom">
-              <strong data-i18n="fundamentals">Trading fundamentals</strong>
-              <small data-i18n="fundamentalsDesc">Start with the essentials</small>
-            </div>
-            <span class="bento-arrow">↗</span>
+            <strong data-i18n="fundamentals">Trading fundamentals</strong>
+            <small data-i18n="fundamentalsDesc">Start with the essentials</small>
+            <div class="mod-bar"><span></span></div>
           </button>
 
-          <button class="bento-card card-terracotta" data-category="markets">
-            <div class="bento-top">
-              <span class="bento-num">02</span>
-              <span class="bento-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              </span>
+          <button class="module-card gold-card" data-category="markets">
+            <div class="mod-top">
+              <span class="mod-num">02</span>
+              <span class="mod-pill gold-pill">GLOBAL</span>
             </div>
-            <div class="bento-bottom">
-              <strong data-i18n="markets">Financial markets</strong>
-              <small data-i18n="marketsDesc">Explore different markets</small>
-            </div>
-            <span class="bento-arrow">↗</span>
+            <strong data-i18n="markets">Financial markets</strong>
+            <small data-i18n="marketsDesc">Explore different markets</small>
+            <div class="mod-bar"><span></span></div>
           </button>
 
-          <button class="bento-card card-slate" data-category="charts">
-            <div class="bento-top">
-              <span class="bento-num">03</span>
-              <span class="bento-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-              </span>
+          <button class="module-card blue-card" data-category="charts">
+            <div class="mod-top">
+              <span class="mod-num">03</span>
+              <span class="mod-pill blue-pill">CHARTS</span>
             </div>
-            <div class="bento-bottom">
-              <strong data-i18n="charts">Charts & technical analysis</strong>
-              <small data-i18n="chartsDesc">Learn to read price action</small>
-            </div>
-            <span class="bento-arrow">↗</span>
+            <strong data-i18n="charts">Charts & technical analysis</strong>
+            <small data-i18n="chartsDesc">Learn to read price action</small>
+            <div class="mod-bar"><span></span></div>
           </button>
 
-          <button class="bento-card card-brass bento-wide" data-category="risk">
-            <div class="bento-top">
-              <span class="bento-num">07</span>
-              <span class="bento-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              </span>
+          <button class="module-card bear-card" data-category="risk">
+            <div class="mod-top">
+              <span class="mod-num">07</span>
+              <span class="mod-pill bear-pill">RISK</span>
             </div>
-            <div class="bento-bottom">
-              <strong data-i18n="risk">Risk & psychology</strong>
-              <small data-i18n="riskDesc">Understand risk and behaviour</small>
-            </div>
-            <span class="bento-arrow">↗</span>
+            <strong data-i18n="risk">Risk & psychology</strong>
+            <small data-i18n="riskDesc">Understand risk and behaviour</small>
+            <div class="mod-bar"><span></span></div>
           </button>
         </div>
 
-        <!-- Continue Journey Ribbon -->
+        <!-- Continue Card -->
         <div class="section-heading compact-heading">
           <div>
             <span class="eyebrow" data-i18n="yourJourney">YOUR JOURNEY</span>
@@ -210,17 +181,17 @@
           </div>
         </div>
 
-        <article class="journey-ribbon" data-article="1.1.01">
-          <div class="journey-stamp">01</div>
-          <div class="journey-info">
+        <article class="continue-strip" data-article="1.1.01">
+          <div class="strip-icon">▲</div>
+          <div class="strip-info">
             <strong data-i18n="welcomeLesson">Welcome to Master Index</strong>
             <span data-i18n="welcomeLessonDesc">Begin with the foundations of trading.</span>
           </div>
-          <button class="round-button" aria-label="Open lesson">→</button>
+          <button class="strip-btn" aria-label="Open lesson">→</button>
         </article>
 
-        <div class="notice">
-          <span class="notice-icon">✦</span>
+        <div class="risk-banner">
+          <span class="risk-icon">⚠</span>
           <p data-i18n="educationNotice">Educational content only. Trading involves risk, including the possible loss of capital.</p>
         </div>
       </section>
@@ -243,12 +214,9 @@
           <p data-i18n="searchIntro">Search by a topic, term or concept.</p>
         </div>
         <label class="search-box">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
+          <span class="search-ico">⌕</span>
           <input id="searchInput" type="search" placeholder="Try “Candlestick”, “Pip” or “Market”" data-placeholder="searchPlaceholder">
-          <kbd>↵</kbd>
+          <kbd>/</kbd>
         </label>
         <div id="searchResults" class="results-list">
           <p class="muted" data-i18n="searchHint">Start typing to find lessons.</p>
@@ -276,11 +244,11 @@
           <div class="avatar">MI</div>
           <div class="profile-meta">
             <strong data-i18n="guestLearner">Guest learner</strong>
-            <p data-i18n="localProfile">This first version stores bookmarks on this device.</p>
+            <p data-i18n="localProfile">This version stores bookmarks and progress on this device.</p>
           </div>
-          <div class="profile-stat">
+          <div class="profile-pct">
             <span id="profileCompletedNum">0%</span>
-            <small data-i18n="progressLabel">Progress</small>
+            <small data-i18n="progressLabel">DONE</small>
           </div>
         </div>
         <div class="settings-card">
@@ -288,17 +256,17 @@
             <strong data-i18n="languageSetting">App language</strong>
             <p data-i18n="languageSettingDesc">Switch the complete interface language.</p>
           </div>
-          <button class="secondary-button" id="profileLanguage">اردو / English</button>
+          <button class="btn-outline" id="profileLanguage">اردو / English</button>
         </div>
         <div class="settings-card">
           <div>
             <strong data-i18n="versionLabel">Version</strong>
-            <p>Master Index • Editorial 0.3.0</p>
+            <p>Master Index • Terminal 0.4.0</p>
           </div>
-          <span class="status-pill">Botanical Edition</span>
+          <span class="status-pill">PRO UI</span>
         </div>
-        <div class="notice">
-          <span class="notice-icon">✦</span>
+        <div class="risk-banner">
+          <span class="risk-icon">⚠</span>
           <p data-i18n="accountFuture">Login, cloud sync and reading progress will be added in a later phase.</p>
         </div>
       </section>
@@ -310,14 +278,14 @@
       </section>
     </main>
 
-    <!-- FLOATING PILL DOCK NAVIGATION -->
-    <nav class="floating-dock" aria-label="Main navigation">
+    <!-- Bottom Terminal Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Main navigation">
       <button class="nav-item active" data-view="home">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
         <small data-i18n="navHome">Home</small>
       </button>
       <button class="nav-item" data-view="learn">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <small data-i18n="navLearn">Learn</small>
       </button>
       <button class="nav-item" data-view="search">
@@ -329,7 +297,7 @@
         <small data-i18n="navSaved">Saved</small>
       </button>
       <button class="nav-item" data-view="profile">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-4 12.5-4 14 0"/></svg>
         <small data-i18n="navProfile">Profile</small>
       </button>
     </nav>

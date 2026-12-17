@@ -3,39 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d1117">
-  <meta name="description" content="Master Index — Professional Trading Knowledge Terminal.">
-  <title>Master Index — Trading Knowledge Terminal</title>
+  <meta name="theme-color" content="#0b0e11">
+  <meta name="description" content="Master Index — Trading Knowledge Terminal.">
+  <title>Master Index — Pro Trading Workspace</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <!-- Live Scrolling Market Ticker -->
-  <div class="ticker-bar" aria-hidden="true">
-    <div class="ticker-track">
-      <span><b>XAU/USD</b> <em class="bull">+1.24% ▲</em></span>
-      <span><b>EUR/USD</b> <em class="bear">-0.18% ▼</em></span>
-      <span><b>BTC/USD</b> <em class="bull">+3.42% ▲</em></span>
-      <span><b>GBP/JPY</b> <em class="bull">+0.65% ▲</em></span>
-      <span><b>NAS100</b> <em class="bear">-0.32% ▼</em></span>
-      <span><b>USOIL</b> <em class="bull">+0.91% ▲</em></span>
-      <span><b>SPX500</b> <em class="bull">+0.54% ▲</em></span>
-      <!-- Duplicate for seamless loop -->
-      <span><b>XAU/USD</b> <em class="bull">+1.24% ▲</em></span>
-      <span><b>EUR/USD</b> <em class="bear">-0.18% ▼</em></span>
-      <span><b>BTC/USD</b> <em class="bull">+3.42% ▲</em></span>
-      <span><b>GBP/JPY</b> <em class="bull">+0.65% ▲</em></span>
-      <span><b>NAS100</b> <em class="bear">-0.32% ▼</em></span>
-      <span><b>USOIL</b> <em class="bull">+0.91% ▲</em></span>
-      <span><b>SPX500</b> <em class="bull">+0.54% ▲</em></span>
-    </div>
-  </div>
-
-  <div class="app-shell">
-    <!-- Top Terminal Header -->
-    <header class="topbar">
-      <a class="brand" href="#" data-view="home" aria-label="Master Index Home">
-        <span class="brand-logo">
+  <div class="workspace">
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand" data-view="home">
+        <div class="logo-box">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
             <rect x="4" y="9" width="4" height="9" rx="1" fill="#089981"/>
             <line x1="6" y1="5" x2="6" y2="21" stroke="#089981" stroke-width="1.6"/>
@@ -44,249 +23,245 @@
             <rect x="16" y="4" width="4" height="11" rx="1" fill="#089981"/>
             <line x1="18" y1="2" x2="18" y2="19" stroke="#089981" stroke-width="1.6"/>
           </svg>
-        </span>
+        </div>
         <div>
           <strong>MASTER INDEX</strong>
-          <small data-i18n="tagline">Trading Knowledge Terminal</small>
+          <small data-i18n="tagline">Trading Terminal</small>
         </div>
-      </a>
-
-      <div class="header-actions">
-        <div class="live-status">
-          <span class="pulse-led"></span>
-          <span id="completedCount">0</span>/<span id="totalCount">10</span>
-        </div>
-        <button class="lang-switch" id="languageToggle" aria-label="Change language">اردو</button>
       </div>
-    </header>
 
-    <main id="mainContent">
-      <!-- HOME VIEW -->
-      <section class="view active" id="homeView">
-        <div class="terminal-hero">
-          <div class="hero-left">
-            <div class="terminal-tag">
-              <span class="tag-dot"></span>
-              <span data-i18n="heroEyebrow">LEARN • ANALYZE • EXECUTE</span>
+      <nav class="side-nav" aria-label="Sidebar navigation">
+        <button class="nav-item active" data-view="home">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span data-i18n="navHome">Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="learn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span data-i18n="navLearn">Library</span>
+        </button>
+        <button class="nav-item" data-view="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span data-i18n="navSearch">Search</span>
+        </button>
+        <button class="nav-item" data-view="saved">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span data-i18n="navSaved">Saved</span>
+        </button>
+        <button class="nav-item" data-view="profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-4 12.5-4 14 0"/></svg>
+          <span data-i18n="navProfile">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-progress">
+          <div class="mini-progress-head">
+            <span data-i18n="progressLabel">Progress</span>
+            <strong id="sidebarPct">0%</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="sidebarBar"></div></div>
+        </div>
+        <button class="lang-btn" id="languageToggle">اردو</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="main-area">
+      <!-- Slim Top Utility Bar with Live Ticker -->
+      <header class="utility-bar">
+        <div class="ticker-window" aria-hidden="true">
+          <div class="ticker-track">
+            <span><b>XAUUSD</b> <em class="bull">+1.24% ▲</em></span>
+            <span><b>EURUSD</b> <em class="bear">-0.18% ▼</em></span>
+            <span><b>BTCUSD</b> <em class="bull">+3.42% ▲</em></span>
+            <span><b>GBPJPY</b> <em class="bull">+0.65% ▲</em></span>
+            <span><b>NAS100</b> <em class="bear">-0.32% ▼</em></span>
+            <span><b>XAUUSD</b> <em class="bull">+1.24% ▲</em></span>
+            <span><b>EURUSD</b> <em class="bear">-0.18% ▼</em></span>
+            <span><b>BTCUSD</b> <em class="bull">+3.42% ▲</em></span>
+          </div>
+        </div>
+        <div class="utility-actions">
+          <button class="mobile-lang-btn" id="mobileLangToggle">اردو</button>
+        </div>
+      </header>
+
+      <main id="mainContent">
+        <!-- 1. DASHBOARD VIEW (COMPLETELY NEW STRUCTURE) -->
+        <section class="view active" id="homeView">
+          <div class="dash-header">
+            <div>
+              <span class="eyebrow" data-i18n="heroEyebrow">TRADING KNOWLEDGE TERMINAL</span>
+              <h1 data-i18n="dashTitle">Overview Dashboard</h1>
             </div>
-            <h1 data-i18n="heroTitle">Your trading knowledge, <em>all in one place.</em></h1>
-            <p data-i18n="heroText">Explore markets, understand charts and build your knowledge step by step.</p>
-            <div class="hero-btns">
-              <button class="btn-bull" data-view="learn">
-                <span data-i18n="exploreLibrary">Explore the library</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-              </button>
-              <button class="btn-outline" data-article="1.1.01">
-                <span data-i18n="quickStart">Start Lesson 01</span>
-              </button>
+            <button class="btn-bull" data-article="1.1.01">
+              <span data-i18n="quickStart">Start Lesson 01</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <!-- 3 KPI Stat Cards -->
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="kpiCompleted">Completed Lessons</span>
+              <div class="kpi-val"><strong id="kpiDone">0</strong><small>/<span id="kpiTotal">10</span></small></div>
+              <span class="kpi-tag bull">● Active</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="kpiSaved">Saved Bookmarks</span>
+              <div class="kpi-val"><strong id="kpiSaved">0</strong></div>
+              <span class="kpi-tag gold">★ Local</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" data-i18n="kpiModules">Course Modules</span>
+              <div class="kpi-val"><strong id="kpiCats">8</strong></div>
+              <span class="kpi-tag blue">◆ Ready</span>
             </div>
           </div>
 
-          <!-- Live Animated Candlestick Chart Window -->
-          <div class="chart-window" aria-hidden="true">
-            <div class="chart-header">
-              <span class="pair-name">XAUUSD · 5M</span>
-              <span class="pair-badge">LIVE CHART</span>
+          <!-- 2-Column Split Terminal Grid -->
+          <div class="split-grid">
+            <!-- Left Panel: Live Chart + Next Lesson -->
+            <div class="panel chart-panel">
+              <div class="panel-head">
+                <div>
+                  <strong>XAUUSD · 5M</strong>
+                  <small data-i18n="chartSub">Price Action Overview</small>
+                </div>
+                <span class="live-chip">LIVE</span>
+              </div>
+
+              <svg class="live-chart-svg" viewBox="0 0 360 190" fill="none">
+                <line x1="0" y1="38" x2="360" y2="38" stroke="#21262d"/>
+                <line x1="0" y1="76" x2="360" y2="76" stroke="#21262d"/>
+                <line x1="0" y1="114" x2="360" y2="114" stroke="#21262d"/>
+                <line x1="0" y1="152" x2="360" y2="152" stroke="#21262d"/>
+                <path class="ma-line" d="M12 146 C 75 134, 120 112, 180 104 C 235 96, 285 68, 345 40" stroke="#f0b90b" stroke-width="2" stroke-linecap="round"/>
+                <g class="cdl d1"><line x1="34" y1="122" x2="34" y2="164" stroke="#089981" stroke-width="1.6"/><rect x="27" y="132" width="14" height="22" rx="2" fill="#089981"/></g>
+                <g class="cdl d2"><line x1="72" y1="112" x2="72" y2="152" stroke="#f23645" stroke-width="1.6"/><rect x="65" y="122" width="14" height="18" rx="2" fill="#f23645"/></g>
+                <g class="cdl d3"><line x1="110" y1="98" x2="110" y2="144" stroke="#089981" stroke-width="1.6"/><rect x="103" y="108" width="14" height="26" rx="2" fill="#089981"/></g>
+                <g class="cdl d4"><line x1="148" y1="88" x2="148" y2="132" stroke="#f23645" stroke-width="1.6"/><rect x="141" y="96" width="14" height="22" rx="2" fill="#f23645"/></g>
+                <g class="cdl d5"><line x1="186" y1="82" x2="186" y2="128" stroke="#089981" stroke-width="1.6"/><rect x="179" y="90" width="14" height="28" rx="2" fill="#089981"/></g>
+                <g class="cdl d6"><line x1="224" y1="68" x2="224" y2="110" stroke="#089981" stroke-width="1.6"/><rect x="217" y="76" width="14" height="24" rx="2" fill="#089981"/></g>
+                <g class="cdl d7"><line x1="262" y1="54" x2="262" y2="96" stroke="#f23645" stroke-width="1.6"/><rect x="255" y="64" width="14" height="18" rx="2" fill="#f23645"/></g>
+                <g class="cdl d8 live-candle"><line x1="300" y1="30" x2="300" y2="82" stroke="#089981" stroke-width="1.8"/><rect x="293" y="40" width="14" height="32" rx="2" fill="#089981"/></g>
+                <rect x="288" y="28" width="60" height="18" rx="4" fill="#089981"/>
+                <text x="318" y="40.5" text-anchor="middle" fill="#071411" font-size="9" font-weight="800" font-family="monospace">2648.50</text>
+              </svg>
+
+              <div class="resume-bar" data-article="1.1.01">
+                <div>
+                  <small data-i18n="continueLearning">Continue learning</small>
+                  <strong data-i18n="welcomeLesson">What is Trading?</strong>
+                </div>
+                <span class="resume-arrow">→</span>
+              </div>
             </div>
-            <svg class="live-chart-svg" viewBox="0 0 360 210" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Horizontal Price Grid -->
-              <line x1="0" y1="42" x2="360" y2="42" stroke="#21262d" stroke-width="1"/>
-              <line x1="0" y1="84" x2="360" y2="84" stroke="#21262d" stroke-width="1"/>
-              <line x1="0" y1="126" x2="360" y2="126" stroke="#21262d" stroke-width="1"/>
-              <line x1="0" y1="168" x2="360" y2="168" stroke="#21262d" stroke-width="1"/>
 
-              <!-- Resistance & Support Dashed Lines -->
-              <line x1="0" y1="54" x2="360" y2="54" stroke="#f0b90b" stroke-width="1" stroke-dasharray="4 4" opacity="0.55"/>
-              <line x1="0" y1="158" x2="360" y2="158" stroke="#089981" stroke-width="1" stroke-dasharray="4 4" opacity="0.55"/>
-
-              <!-- Moving Average Line -->
-              <path class="ma-line" d="M12 162 C 65 150, 100 132, 148 124 C 195 116, 232 95, 282 78 C 312 68, 332 58, 348 48" stroke="#f0b90b" stroke-width="2" stroke-linecap="round"/>
-
-              <!-- Bullish & Bearish Animated Candlesticks -->
-              <g class="cdl d1"><line x1="32" y1="138" x2="32" y2="180" stroke="#089981" stroke-width="1.6"/><rect x="25" y="148" width="14" height="24" rx="2" fill="#089981"/></g>
-              <g class="cdl d2"><line x1="64" y1="126" x2="64" y2="168" stroke="#f23645" stroke-width="1.6"/><rect x="57" y="136" width="14" height="19" rx="2" fill="#f23645"/></g>
-              <g class="cdl d3"><line x1="96" y1="115" x2="96" y2="162" stroke="#089981" stroke-width="1.6"/><rect x="89" y="124" width="14" height="28" rx="2" fill="#089981"/></g>
-              <g class="cdl d4"><line x1="128" y1="100" x2="128" y2="145" stroke="#089981" stroke-width="1.6"/><rect x="121" y="108" width="14" height="26" rx="2" fill="#089981"/></g>
-              <g class="cdl d5"><line x1="160" y1="95" x2="160" y2="142" stroke="#f23645" stroke-width="1.6"/><rect x="153" y="105" width="14" height="22" rx="2" fill="#f23645"/></g>
-              <g class="cdl d6"><line x1="192" y1="104" x2="192" y2="148" stroke="#f23645" stroke-width="1.6"/><rect x="185" y="114" width="14" height="20" rx="2" fill="#f23645"/></g>
-              <g class="cdl d7"><line x1="224" y1="86" x2="224" y2="136" stroke="#089981" stroke-width="1.6"/><rect x="217" y="96" width="14" height="30" rx="2" fill="#089981"/></g>
-              <g class="cdl d8"><line x1="256" y1="68" x2="256" y2="115" stroke="#089981" stroke-width="1.6"/><rect x="249" y="76" width="14" height="28" rx="2" fill="#089981"/></g>
-              <g class="cdl d9"><line x1="288" y1="60" x2="288" y2="104" stroke="#f23645" stroke-width="1.6"/><rect x="281" y="70" width="14" height="18" rx="2" fill="#f23645"/></g>
-              <g class="cdl d10 live-candle"><line x1="320" y1="36" x2="320" y2="90" stroke="#089981" stroke-width="1.8"/><rect x="313" y="46" width="14" height="34" rx="2" fill="#089981"/></g>
-
-              <!-- Active Price Line -->
-              <line x1="0" y1="46" x2="360" y2="46" stroke="#089981" stroke-width="1" stroke-dasharray="2 2"/>
-              <rect x="304" y="36" width="52" height="18" rx="4" fill="#089981"/>
-              <text x="330" y="48.5" text-anchor="middle" fill="#0d1117" font-size="9" font-weight="800" font-family="monospace">2648.5</text>
-            </svg>
-          </div>
-        </div>
-
-        <!-- Learning Modules Grid -->
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow" data-i18n="startHere">START HERE</span>
-            <h2 data-i18n="learningPaths">Learning paths</h2>
-          </div>
-          <button class="text-button" data-view="learn" data-i18n="viewAll">View all ↗</button>
-        </div>
-
-        <div class="module-grid">
-          <button class="module-card bull-card" data-category="fundamentals">
-            <div class="mod-top">
-              <span class="mod-num">01</span>
-              <span class="mod-pill bull-pill">CORE</span>
+            <!-- Right Panel: Quick Modules List -->
+            <div class="panel modules-panel">
+              <div class="panel-head">
+                <div>
+                  <strong data-i18n="learningPaths">Learning Modules</strong>
+                  <small data-i18n="pickModule">Select a track to explore</small>
+                </div>
+                <button class="link-btn" data-view="learn" data-i18n="viewAll">All ↗</button>
+              </div>
+              <div class="compact-modules" id="homeModulesList"></div>
             </div>
-            <strong data-i18n="fundamentals">Trading fundamentals</strong>
-            <small data-i18n="fundamentalsDesc">Start with the essentials</small>
-            <div class="mod-bar"><span></span></div>
-          </button>
+          </div>
 
-          <button class="module-card gold-card" data-category="markets">
-            <div class="mod-top">
-              <span class="mod-num">02</span>
-              <span class="mod-pill gold-pill">GLOBAL</span>
+          <div class="risk-banner">
+            <span>⚠</span>
+            <p data-i18n="educationNotice">Educational content only. Trading involves risk, including the possible loss of capital.</p>
+          </div>
+        </section>
+
+        <!-- 2. LIBRARY VIEW WITH FILTER CHIPS -->
+        <section class="view" id="learnView">
+          <div class="page-intro">
+            <span class="eyebrow" data-i18n="knowledgeLibrary">KNOWLEDGE LIBRARY</span>
+            <h1 data-i18n="exploreTopics">Explore trading topics</h1>
+            <p data-i18n="learnIntro">Filter lessons instantly by selecting a category below.</p>
+          </div>
+          <div class="filter-chips" id="filterChips"></div>
+          <div class="lesson-grid" id="libraryGrid"></div>
+        </section>
+
+        <!-- 3. SEARCH VIEW -->
+        <section class="view" id="searchView">
+          <div class="page-intro">
+            <span class="eyebrow" data-i18n="findKnowledge">FIND WHAT YOU NEED</span>
+            <h1 data-i18n="searchTitle">Search the library</h1>
+            <p data-i18n="searchIntro">Search by a topic, term or concept.</p>
+          </div>
+          <label class="search-box">
+            <span class="search-ico">⌕</span>
+            <input id="searchInput" type="search" placeholder="Try “Candlestick”, “Bid” or “Spread”" data-placeholder="searchPlaceholder">
+            <kbd>/</kbd>
+          </label>
+          <div id="searchResults" class="lesson-grid" style="margin-top:16px"></div>
+        </section>
+
+        <!-- 4. SAVED VIEW -->
+        <section class="view" id="savedView">
+          <div class="page-intro">
+            <span class="eyebrow" data-i18n="yourCollection">YOUR COLLECTION</span>
+            <h1 data-i18n="savedTitle">Saved lessons</h1>
+            <p data-i18n="savedIntro">Your bookmarked lessons are kept on this device.</p>
+          </div>
+          <div id="savedResults" class="lesson-grid"></div>
+        </section>
+
+        <!-- 5. SETTINGS / PROFILE VIEW -->
+        <section class="view" id="profileView">
+          <div class="page-intro">
+            <span class="eyebrow" data-i18n="personalSpace">PERSONAL SPACE</span>
+            <h1 data-i18n="profileTitle">Settings & Profile</h1>
+            <p data-i18n="profileIntro">Manage your language and local progress.</p>
+          </div>
+          <div class="settings-grid">
+            <div class="setting-tile">
+              <div class="avatar">MI</div>
+              <div>
+                <strong data-i18n="guestLearner">Guest Learner</strong>
+                <p data-i18n="localProfile">Bookmarks and progress are stored locally.</p>
+              </div>
             </div>
-            <strong data-i18n="markets">Financial markets</strong>
-            <small data-i18n="marketsDesc">Explore different markets</small>
-            <div class="mod-bar"><span></span></div>
-          </button>
-
-          <button class="module-card blue-card" data-category="charts">
-            <div class="mod-top">
-              <span class="mod-num">03</span>
-              <span class="mod-pill blue-pill">CHARTS</span>
+            <div class="setting-tile between">
+              <div>
+                <strong data-i18n="languageSetting">App Language</strong>
+                <p data-i18n="languageSettingDesc">Switch between English & Urdu.</p>
+              </div>
+              <button class="btn-outline" id="profileLanguage">اردو / English</button>
             </div>
-            <strong data-i18n="charts">Charts & technical analysis</strong>
-            <small data-i18n="chartsDesc">Learn to read price action</small>
-            <div class="mod-bar"><span></span></div>
-          </button>
-
-          <button class="module-card bear-card" data-category="risk">
-            <div class="mod-top">
-              <span class="mod-num">07</span>
-              <span class="mod-pill bear-pill">RISK</span>
+            <div class="setting-tile between">
+              <div>
+                <strong data-i18n="versionLabel">Build Version</strong>
+                <p>Master Index • Split Workspace v0.5.0</p>
+              </div>
+              <span class="status-pill">TERMINAL</span>
             </div>
-            <strong data-i18n="risk">Risk & psychology</strong>
-            <small data-i18n="riskDesc">Understand risk and behaviour</small>
-            <div class="mod-bar"><span></span></div>
-          </button>
-        </div>
-
-        <!-- Continue Card -->
-        <div class="section-heading compact-heading">
-          <div>
-            <span class="eyebrow" data-i18n="yourJourney">YOUR JOURNEY</span>
-            <h2 data-i18n="continueLearning">Continue learning</h2>
           </div>
-        </div>
+        </section>
 
-        <article class="continue-strip" data-article="1.1.01">
-          <div class="strip-icon">▲</div>
-          <div class="strip-info">
-            <strong data-i18n="welcomeLesson">Welcome to Master Index</strong>
-            <span data-i18n="welcomeLessonDesc">Begin with the foundations of trading.</span>
-          </div>
-          <button class="strip-btn" aria-label="Open lesson">→</button>
-        </article>
+        <!-- 6. ARTICLE VIEW -->
+        <section class="view" id="articleView">
+          <button class="back-button" id="backFromArticle">← <span data-i18n="backToLibrary">Back</span></button>
+          <article id="articleContent" class="article-content"></article>
+        </section>
+      </main>
+    </div>
 
-        <div class="risk-banner">
-          <span class="risk-icon">⚠</span>
-          <p data-i18n="educationNotice">Educational content only. Trading involves risk, including the possible loss of capital.</p>
-        </div>
-      </section>
-
-      <!-- LEARN VIEW -->
-      <section class="view" id="learnView">
-        <div class="page-intro">
-          <span class="eyebrow" data-i18n="knowledgeLibrary">KNOWLEDGE LIBRARY</span>
-          <h1 data-i18n="exploreTopics">Explore trading topics</h1>
-          <p data-i18n="learnIntro">Choose a subject to explore its lessons and key concepts.</p>
-        </div>
-        <div class="category-list" id="categoryList"></div>
-      </section>
-
-      <!-- SEARCH VIEW -->
-      <section class="view" id="searchView">
-        <div class="page-intro">
-          <span class="eyebrow" data-i18n="findKnowledge">FIND WHAT YOU NEED</span>
-          <h1 data-i18n="searchTitle">Search the library</h1>
-          <p data-i18n="searchIntro">Search by a topic, term or concept.</p>
-        </div>
-        <label class="search-box">
-          <span class="search-ico">⌕</span>
-          <input id="searchInput" type="search" placeholder="Try “Candlestick”, “Pip” or “Market”" data-placeholder="searchPlaceholder">
-          <kbd>/</kbd>
-        </label>
-        <div id="searchResults" class="results-list">
-          <p class="muted" data-i18n="searchHint">Start typing to find lessons.</p>
-        </div>
-      </section>
-
-      <!-- SAVED VIEW -->
-      <section class="view" id="savedView">
-        <div class="page-intro">
-          <span class="eyebrow" data-i18n="yourCollection">YOUR COLLECTION</span>
-          <h1 data-i18n="savedTitle">Saved lessons</h1>
-          <p data-i18n="savedIntro">Your bookmarked lessons are kept on this device.</p>
-        </div>
-        <div id="savedResults" class="results-list"></div>
-      </section>
-
-      <!-- PROFILE VIEW -->
-      <section class="view" id="profileView">
-        <div class="page-intro">
-          <span class="eyebrow" data-i18n="personalSpace">PERSONAL SPACE</span>
-          <h1 data-i18n="profileTitle">Your profile</h1>
-          <p data-i18n="profileIntro">A simple place for your learning preferences.</p>
-        </div>
-        <div class="profile-card">
-          <div class="avatar">MI</div>
-          <div class="profile-meta">
-            <strong data-i18n="guestLearner">Guest learner</strong>
-            <p data-i18n="localProfile">This version stores bookmarks and progress on this device.</p>
-          </div>
-          <div class="profile-pct">
-            <span id="profileCompletedNum">0%</span>
-            <small data-i18n="progressLabel">DONE</small>
-          </div>
-        </div>
-        <div class="settings-card">
-          <div>
-            <strong data-i18n="languageSetting">App language</strong>
-            <p data-i18n="languageSettingDesc">Switch the complete interface language.</p>
-          </div>
-          <button class="btn-outline" id="profileLanguage">اردو / English</button>
-        </div>
-        <div class="settings-card">
-          <div>
-            <strong data-i18n="versionLabel">Version</strong>
-            <p>Master Index • Terminal 0.4.0</p>
-          </div>
-          <span class="status-pill">PRO UI</span>
-        </div>
-        <div class="risk-banner">
-          <span class="risk-icon">⚠</span>
-          <p data-i18n="accountFuture">Login, cloud sync and reading progress will be added in a later phase.</p>
-        </div>
-      </section>
-
-      <!-- ARTICLE VIEW -->
-      <section class="view" id="articleView">
-        <button class="back-button" id="backFromArticle">← <span data-i18n="backToLibrary">Back</span></button>
-        <article id="articleContent" class="article-content"></article>
-      </section>
-    </main>
-
-    <!-- Bottom Terminal Navigation Bar -->
-    <nav class="bottom-nav" aria-label="Main navigation">
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
       <button class="nav-item active" data-view="home">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-        <small data-i18n="navHome">Home</small>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <small data-i18n="navHome">Dashboard</small>
       </button>
       <button class="nav-item" data-view="learn">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <small data-i18n="navLearn">Learn</small>
+        <small data-i18n="navLearn">Library</small>
       </button>
       <button class="nav-item" data-view="search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -298,7 +273,7 @@
       </button>
       <button class="nav-item" data-view="profile">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-4 12.5-4 14 0"/></svg>
-        <small data-i18n="navProfile">Profile</small>
+        <small data-i18n="navProfile">Settings</small>
       </button>
     </nav>
   </div>
